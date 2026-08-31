@@ -1,0 +1,8 @@
+model,test_accuracy,precision_weighted,recall_weighted,f1_weighted,covid19_recall
+MLP (Task A),0.8393,0.8595,0.8393,0.8440,0.9483
+Random Forest baseline (Task B),0.9200,0.9199,0.9200,0.9190,
+Random Forest tuned (Task B),0.9146,0.9152,0.9146,0.9131,
+Gradient Boosting (Task B),0.9425,0.9425,0.9425,0.9421,
+Soft Voting Ensemble (Task B),0.9425,0.9426,0.9425,0.9419,0.8621
+Custom CNN (Task C),0.9363,0.9359,0.9363,0.9357,0.9483
+MobileNetV2 Transfer (Task C),0.9589,0.9610,0.9589,0.9594,1.0000

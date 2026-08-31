@@ -1,0 +1,53 @@
+# ---- Datasets (2.2 GB — never commit; see docs/dataset.md) ----
+archive/
+data/
+datasets/
+*.zip
+*.tar.gz
+
+# ---- Model checkpoints & weights ----
+models/*
+!models/.gitkeep
+*.h5
+*.keras
+*.ckpt
+*.pb
+*.tflite
+*.onnx
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+.conda/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ---- Caches & temp ----
+.cache/
+.pytest_cache/
+*.log
+*.tmp
+~$*
+Thumbs.db
+.DS_Store
+
+# ---- IDE ----
+.vscode/
+.idea/
+
+# ---- Secrets / local config ----
+.env
+*.local
+kaggle.json
+.claude/

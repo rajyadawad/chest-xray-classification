@@ -1,0 +1,5 @@
+Metric,Mean,95% Lower Bound,95% Upper Bound
+Accuracy (bootstrap),0.9589,0.9480,0.9697
+Macro F1 (bootstrap),0.9628,0.9526,0.9723
+COVID-19 Recall (bootstrap),1.0000,1.0000,1.0000
+"COVID-19 Recall (Clopper-Pearson exact, 116/116)",1.0000,0.9687,1.0000
