@@ -30,7 +30,7 @@ End-to-end computer-vision case study classifying chest radiographs into **COVID
 
 ## Table of Contents
 
-[Overview](#overview) · [Dataset](#dataset) · [Methodology](#methodology) · [Results](#results) · [Statistical Confidence Intervals](#statistical-confidence-intervals) · [Explainable AI](#explainable-ai-xai) · [Repository Structure](#repository-structure) · [Installation](#installation) · [Usage](#usage) · [Testing](#testing) · [Skills Demonstrated](#skills-demonstrated) · [Limitations](#limitations) · [Future Improvements](#future-improvements) · [Author](#author)
+[Overview](#overview) · [Dataset](#dataset) · [Methodology](#methodology) · [Results](#results) · [Statistical Confidence Intervals](#statistical-confidence-intervals) · [Explainable AI](#explainable-ai-xai) · [Repository Structure](#repository-structure) · [Documentation](#documentation) · [Installation](#installation) · [Usage](#usage) · [Testing](#testing) · [Skills Demonstrated](#skills-demonstrated) · [Limitations](#limitations) · [Future Improvements](#future-improvements) · [Author](#author)
 
 ## Overview
 
@@ -86,6 +86,15 @@ Source: [Chest X-ray (COVID-19 & Pneumonia) on Kaggle](https://www.kaggle.com/da
 | **MobileNetV2 (transfer)** | **95.89%** | **0.9610** | **0.9589** | **0.9594** | **1.0000** |
 
 **MobileNetV2 per-class:** COVID-19 P 1.00 / R 1.00 · Normal P 0.88 / R 0.96 · Pneumonia P 0.98 / R 0.95. Expected Calibration Error < 0.03 for every class — the predicted probabilities can be thresholded meaningfully.
+
+> **On run-to-run variance.** The figures above are the notebook run, which is
+> the documented experiment. A later CLI rerun of the same architecture and
+> hyperparameters scored 94.88% accuracy with 0.9914 COVID-19 recall — that
+> artefact is kept in [`results/metrics/mobilenet_report.txt`](results/metrics/mobilenet_report.txt)
+> rather than overwritten, because the spread is a real property of the method.
+> Read MobileNetV2 as roughly **95% ± 1pp accuracy** with COVID-19 recall at or
+> near 100%, not as a single exact number. The explanation is in
+> [`docs/reproducibility.md`](docs/reproducibility.md#why-the-cli-rerun-differs-from-the-notebook).
 
 <p align="center">
   <img src="assets/confusion_matrix.png" alt="MobileNetV2 confusion matrix" width="440">
@@ -143,11 +152,18 @@ python src/gradcam.py --per-class 2        # generate the saliency figure
 ```
 chest-xray-classification/
 ├── README.md
-├── requirements.txt
-├── .gitignore
+├── CONTRIBUTING.md             # dev setup, conventions, how to run the checks
+├── SECURITY.md                 # responsible use, model-file safety, reporting
+├── CITATION.cff                # machine-readable citation metadata
 ├── LICENSE
+├── requirements.txt            # runtime dependencies (pinned)
+├── requirements-dev.txt        # test/CI dependencies only
+├── pytest.ini                  # test discovery config
+├── .gitignore
 ├── .github/
-│   └── workflows/ci.yml        # CI: syntax check, notebook validation, pytest
+│   ├── workflows/ci.yml        # CI: syntax check, notebook validation, pytest
+│   ├── ISSUE_TEMPLATE/         # bug + reproducibility report forms
+│   └── PULL_REQUEST_TEMPLATE.md
 ├── notebooks/
 │   └── AAI_N1428966.ipynb      # full experimental case study (Tasks A-D + conclusions)
 ├── src/
@@ -164,8 +180,22 @@ chest-xray-classification/
 │   └── metrics/                # metric tables, reports, confidence intervals
 ├── assets/                     # README images
 └── docs/
+    ├── architecture.md         # module responsibilities & end-to-end data flow
+    ├── methodology.md          # experimental design and why each choice was made
+    ├── reproducibility.md      # what is seeded, how to regenerate each artefact
     └── dataset.md              # dataset download instructions
 ```
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [`docs/architecture.md`](docs/architecture.md) | Module responsibilities, the two execution paths (notebook vs CLI), end-to-end data flow, testing design |
+| [`docs/methodology.md`](docs/methodology.md) | Why each model was chosen, exact hyperparameters, leakage-safe CV, the evaluation protocol |
+| [`docs/reproducibility.md`](docs/reproducibility.md) | What is seeded, how to regenerate every artefact, and the honest limits of determinism |
+| [`docs/dataset.md`](docs/dataset.md) | Downloading the ~2.2 GB dataset and configuring its path |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Development setup, conventions, running the checks |
+| [`SECURITY.md`](SECURITY.md) | Responsible-use boundaries, model-file safety, vulnerability reporting |
 
 ## Installation
 
@@ -198,6 +228,10 @@ python src/gradcam.py                                 # explainability figure
 # other models: --model mlp | cnn
 ```
 
+To match the notebook exactly, train the custom CNN with `--epochs 50` (the
+CLI default of 20 is lower than the 50-epoch ceiling used in the case study);
+the MLP and MobileNetV2 defaults already match.
+
 Data directory defaults to `archive/Data/`; override with `--data-dir` or the `XRAY_DATA_DIR` environment variable. All runs are seeded (`seed = 42`).
 
 ## Testing
@@ -205,8 +239,8 @@ Data directory defaults to `archive/Data/`; override with `--data-dir` or the `X
 Lightweight smoke tests run on every push via [GitHub Actions](.github/workflows/ci.yml) — no dataset required:
 
 ```bash
-pip install pytest
-pytest tests -v
+pip install -r requirements-dev.txt
+pytest -v
 ```
 
 They verify that all modules import, every CLI parses its arguments, plotting

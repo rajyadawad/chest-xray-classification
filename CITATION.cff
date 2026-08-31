@@ -1,0 +1,100 @@
+cff-version: 1.2.0
+title: >-
+  Chest X-Ray Classification Using Deep Learning:
+  COVID-19, Pneumonia and Normal
+message: >-
+  If you use this software or its results in your work, please cite it
+  using the metadata below.
+type: software
+
+authors:
+  - family-names: Yadawad
+    given-names: Raj
+    alias: rajyadawad
+
+repository-code: https://github.com/rajyadawad/chest-xray-classification
+license: MIT
+date-released: 2026-08-31
+
+abstract: >-
+  An end-to-end computer-vision case study classifying chest radiographs into
+  COVID-19, Pneumonia and Normal. Four model families - a pixel-vector MLP,
+  classical tree ensembles (Random Forest, HistGradientBoosting, soft voting),
+  a custom VGG-style CNN, and two-phase MobileNetV2 transfer learning - are
+  benchmarked under identical preprocessing, fixed seeds and a clinically
+  motivated evaluation protocol that treats COVID-19 sensitivity as the primary
+  metric. The best model reaches 95.9% test accuracy with 100% COVID-19 recall
+  on a 1,288-image held-out test set, reported with bootstrap and exact
+  Clopper-Pearson confidence intervals. The study additionally validates the
+  learned representations without labels via Gaussian Mixture clustering of CNN
+  embeddings, and audits model attention with Grad-CAM. The software is research
+  and educational code only; it is not a medical device and has not undergone
+  clinical validation.
+
+keywords:
+  - deep-learning
+  - medical-imaging
+  - computer-vision
+  - chest-xray
+  - covid-19
+  - pneumonia
+  - transfer-learning
+  - mobilenetv2
+  - explainable-ai
+  - grad-cam
+  - tensorflow
+  - keras
+  - scikit-learn
+  - image-classification
+  - unsupervised-learning
+
+references:
+  - type: data
+    title: Chest X-ray (COVID-19 & Pneumonia)
+    authors:
+      - name: Prashant Patel
+        alias: prashant268
+    url: https://www.kaggle.com/datasets/prashant268/chest-xray-covid19-pneumonia
+    notes: >-
+      Dataset used for training and evaluation (6,432 images across three
+      classes). Not redistributed in this repository; distributed under its own
+      Kaggle licence terms.
+
+  - type: article
+    title: >-
+      Grad-CAM: Visual Explanations from Deep Networks via Gradient-based
+      Localization
+    authors:
+      - family-names: Selvaraju
+        given-names: Ramprasaath R.
+      - family-names: Cogswell
+        given-names: Michael
+      - family-names: Das
+        given-names: Abhishek
+      - family-names: Vedantam
+        given-names: Ramakrishna
+      - family-names: Parikh
+        given-names: Devi
+      - family-names: Batra
+        given-names: Dhruv
+    year: 2017
+    doi: 10.1109/ICCV.2017.74
+    notes: The explainability method implemented in src/gradcam.py.
+
+  - type: conference-paper
+    title: >-
+      MobileNetV2: Inverted Residuals and Linear Bottlenecks
+    authors:
+      - family-names: Sandler
+        given-names: Mark
+      - family-names: Howard
+        given-names: Andrew
+      - family-names: Zhu
+        given-names: Menglong
+      - family-names: Zhmoginov
+        given-names: Andrey
+      - family-names: Chen
+        given-names: Liang-Chieh
+    year: 2018
+    doi: 10.1109/CVPR.2018.00474
+    notes: The backbone used for the best-performing transfer-learning model.

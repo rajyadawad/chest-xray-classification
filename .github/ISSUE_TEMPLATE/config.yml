@@ -1,0 +1,21 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://github.com/rajyadawad/chest-xray-classification#readme
+    about: >-
+      Architecture, methodology, reproducibility and dataset setup are
+      documented in the README and the docs/ directory.
+
+  - name: Dataset access problems
+    url: https://www.kaggle.com/datasets/prashant268/chest-xray-covid19-pneumonia
+    about: >-
+      The dataset is hosted on Kaggle and is not redistributed here. Download
+      issues need to be raised with Kaggle, not this repository. See
+      docs/dataset.md for setup instructions.
+
+  - name: Medical or clinical use
+    url: https://github.com/rajyadawad/chest-xray-classification/blob/main/SECURITY.md
+    about: >-
+      This project is not a medical device and must not be used for diagnosis
+      or treatment. Please read the responsible-use section before opening an
+      issue about clinical application.

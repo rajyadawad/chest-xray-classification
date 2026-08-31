@@ -1,0 +1,103 @@
+name: Bug report
+description: Something in the code, notebook or scripts does not work as documented.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a report.
+
+        If instead a **published result does not reproduce** on your machine,
+        please use the "Reproducibility report" template — it asks for
+        different information.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what actually happened?
+      placeholder: Running `python src/evaluate.py --model cnn` raises ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands you ran, in order.
+      render: shell
+      placeholder: |
+        pip install -r requirements.txt
+        python src/train.py --model cnn --epochs 50
+        python src/evaluate.py --model cnn
+    validations:
+      required: true
+
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Full traceback or error output
+      description: Please paste the complete output, not just the last line.
+      render: shell
+    validations:
+      required: false
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which part of the repository?
+      options:
+        - src/train.py
+        - src/evaluate.py
+        - src/gradcam.py
+        - src/bootstrap_ci.py
+        - src/data_preprocessing.py
+        - src/utils.py
+        - notebooks/AAI_N1428966.ipynb
+        - tests/
+        - Documentation
+        - Installation / dependencies
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      description: Output of `python --version`
+      placeholder: "Python 3.12.10"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11 / Ubuntu 24.04 / macOS 15"
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Relevant package versions
+      description: >-
+        Output of `pip freeze | grep -Ei "tensorflow|numpy|scikit-learn|opencv|scipy"`
+        (PowerShell: `pip freeze | Select-String tensorflow,numpy,scikit-learn,opencv,scipy`)
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I installed the pinned dependencies from `requirements.txt`
+          required: true
+        - label: I checked that `pytest -v` passes (or included the failure above)
+          required: false
+        - label: I searched existing issues for a duplicate
+          required: true

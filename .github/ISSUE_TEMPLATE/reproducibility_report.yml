@@ -1,0 +1,103 @@
+name: Reproducibility report
+description: A published metric or figure does not reproduce on your machine.
+title: "[Repro]: "
+labels: ["reproducibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These reports are genuinely useful — thank you.
+
+        Before filing, please read
+        [`docs/reproducibility.md`](../blob/main/docs/reproducibility.md).
+        Two known and documented sources of difference:
+
+        - **The custom CNN needs `--epochs 50`.** `train.py` defaults to 20,
+          but the notebook used a 50-epoch ceiling.
+        - **MobileNetV2 varies run to run** by roughly ±1pp accuracy. The
+          repository deliberately contains two different runs
+          (0.9589 in the notebook, 0.9488 in
+          `results/metrics/mobilenet_report.txt`).
+
+  - type: dropdown
+    id: artefact
+    attributes:
+      label: Which result did not reproduce?
+      options:
+        - MobileNetV2 test accuracy / COVID-19 recall
+        - Custom CNN test accuracy
+        - MLP baseline test accuracy
+        - Classical ensembles (Task B)
+        - Clustering results (Task D)
+        - Confidence intervals (bootstrap_ci.py)
+        - A figure in results/figures/
+        - Dataset split sizes
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-vs-actual
+    attributes:
+      label: Published value vs. the value you obtained
+      placeholder: |
+        Published : 0.9589 accuracy, 1.0000 COVID-19 recall
+        Obtained  : 0.9412 accuracy, 0.9828 COVID-19 recall
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command(s) run
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: split-shapes
+    attributes:
+      label: Output of the dataset check
+      description: >-
+        Run `python src/data_preprocessing.py` and paste the final shapes line.
+        Expected: `Train (4115, 150, 150, 1) | Val (1029, 150, 150, 1) | Test (1288, 150, 150, 1)`
+      placeholder: "Train (4115, 150, 150, 1) | Val (1029, 150, 150, 1) | Test (1288, 150, 150, 1)"
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: "Python 3.12.10"
+    validations:
+      required: true
+
+  - type: input
+    id: os-hardware
+    attributes:
+      label: OS and compute
+      description: Note whether training ran on CPU or GPU — the published runs were CPU-only.
+      placeholder: "Ubuntu 24.04, NVIDIA RTX 4070 (GPU) / Windows 11, CPU only"
+    validations:
+      required: true
+
+  - type: textarea
+    id: pip-freeze
+    attributes:
+      label: Output of `pip freeze`
+      render: shell
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I read `docs/reproducibility.md`, including the section on the limits of determinism
+          required: true
+        - label: I used the pinned versions in `requirements.txt` (not newer ones)
+          required: true
+        - label: My dataset split sizes match the expected values above
+          required: true
